@@ -21,6 +21,7 @@ or in bash
 ```
 source @env/g5_modules.sh
 ```
+Before going on, jump to the next section about customizing modelE. Once you understood that and name any changes, set any environment variables needed, you can proceed.
 Now in the GEOS-ME directory, create a build directory and navigate there:
 ```
 mkdir build
