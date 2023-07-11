@@ -8,7 +8,7 @@ Note this also can be done in the interactive shell rather than modifying your s
 
 # Building the Fixture
 The first step is to clone this fixture i.e. go to repo [the fixture](https://github.com/GEOS-ESM/GEOS-ME) and simply clone it. From here building it is no different than building the GEOSgcm fixture by hand instructions of which can be found [here](https://github.com/GEOS-ESM/GEOSgcm#multiple-steps-for-building-the-model). I will repeat the steps here:
-First navigate to the source of the fixture you just cloned and run mepo:
+First navigate to the fixture you just cloned (by default it will be cloned into directory name GEOS-ME) and run mepo:
 ```
 cd GEOS-ME
 memo clone
