@@ -21,7 +21,7 @@ For the "coldstart" we will modify the files that the run script will copy in pa
 ```
 JOB_SGMT:     00000001 210000
 ```
-in the example above is 1 day, 21 hours but this can be however long you want, just make sure you end at 3, 9, 15, or 21z as you must start at one of those times for the replay that will come next.
+in the example above is 1 day, 21 hours but this can be however long you want, **just make sure you end at 3, 9, 15, or 21z** as you must start at one of those times for the replay that will come next.
 Finally modify the `I.coldstart` to be consistent with those 2 files so modify these lines
 ```
  &INPUTZ
@@ -37,3 +37,32 @@ to be consistent with whatever start time and length you set in the GEOS files.
 
 ## Running the modelE
 In theory all you need to do now is execute gcm_run.j either via a batch job or an interactive node. Right now the model is set to run on 6 processors. You can change this by modifying the `NY:` parameter in the `AGCM.rc` to match the number of mpi processes you want to use.
+
+# Running Replay After the Spinup
+If all that went successfully you should have a scratch directory where the previous segment ran. You need the fort.2.nc file from scratch to the experiment directory which was modelE's checkpoint from the coldstart run as you will need to for the next part.
+Now modify the gcm_run.j, at the end your will see this:
+```
+# Block for coldstart
+ cp ../I.coldstart I
+ cp ../cap_restart.coldstart cap_restart
+ cp ../CAP.rc.coldstart CAP.rc
+ cp ../AGCM.rc.coldstart AGCM.rc
+set       NX  = `grep '^\s*NX:'             $HOMDIR/AGCM.rc | cut -d: -f2`
+set       NY  = `grep '^\s*NY:'             $HOMDIR/AGCM.rc | cut -d: -f2`
+@ MODEL_NPES = $NX * $NY
+ $RUN_CMD $MODEL_NPES $GEOSBIN/GEOSgcm.x --logging_config 'logging.yaml'
+
+# Block for replay
+ #cp ../fort.2.nc fort.2.nc
+ #cp ../I.after_spin I
+ #cp ../cap_restart.after_spinup cap_restart
+ #cp ../CAP.rc.after_spinup CAP.rc
+ #cp ../AGCM.rc.after_spinup AGCM.rc
+#set       NX  = `grep '^\s*NX:'             $HOMDIR/AGCM.rc | cut -d: -f2`
+#set       NY  = `grep '^\s*NY:'             $HOMDIR/AGCM.rc | cut -d: -f2`
+#set       NY  = `grep '^\s*NY:'             $HOMDIR/AGCM.rc | cut -d: -f2`
+ #$RUN_CMD $MODEL_NPES $GEOSBIN/GEOSgcm.x --logging_config 'logging.yaml'
+```
+comment out all the lines under "Block for coldstart" and uncomment all the lines under "Block for replay".
+
+Now we are going to do the same thing and modify the `.after_spinup` files. Set the cap_restart.after_spinup to where you left off the spinup run, set the CAP.rc.after_spinup to the desire length. **Note this must be a multiple of 6 hours for replay.**
