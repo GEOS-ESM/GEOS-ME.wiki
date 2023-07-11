@@ -40,7 +40,7 @@ where N is the number of parallel processes. Unless you are on an interactive no
 # Customizing modelE's Configuration
 As part of this fixture when you run mepo it will clone ModelE. However since ModelE's configuration is baked in at compile time you must be cognizant of this. During the build process cmake builds ModelE as an external project and runs ModelE's normal build sequence which includes making a rundeck. To make a rundeck a template file is required and defaults to "geos_setup" which is one of the available templates in the modelE branch that will be cloned and based on the provided E2.2 rundeck I was given. If you need to modify the rundeck, you should modify this file before building. Note this geos_setup template includes the instructions to build the extra files needed for the MAPL/ModelE coupling. By default the name of the experiment it creates is "geos_run".
 
-Finally you will go to the CMakeList.txt file in `src/Components/@GEOSgcm_GridComp` and change the MODELERC to your for your user name.
+Finally you will go to the `src/Components/@GEOSgcm_GridComp/CMakeLists.txt` file and change the MODELERC to your for your user name.
 Alternatively all any one or all 3 of these (the rundeck template, the rundeck name to be created, the users modelers directory) can be modified by setting the following environment variables.
 ```
 ModelE_Template
