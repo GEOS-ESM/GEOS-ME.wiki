@@ -1,0 +1,2 @@
+# Building the Fixture
+The first step is to clone this fixture i.e. go to hear [the fixture](https://github.com/GEOS-ESM/GEOS-ME) and simply clone it. From here building it is no different than building the GEOSgcm fixture by hand instructions of which can be found [here](https://github.com/GEOS-ESM/GEOSgcm#multiple-steps-for-building-the-model).
