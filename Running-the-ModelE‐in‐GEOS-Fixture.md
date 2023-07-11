@@ -65,4 +65,20 @@ set       NY  = `grep '^\s*NY:'             $HOMDIR/AGCM.rc | cut -d: -f2`
 ```
 comment out all the lines under "Block for coldstart" and uncomment all the lines under "Block for replay".
 
-Now we are going to do the same thing and modify the `.after_spinup` files. Set the cap_restart.after_spinup to where you left off the spinup run, set the CAP.rc.after_spinup to the desire length. **Note this must be a multiple of 6 hours for replay.**
+Now we are going to do the same thing and modify the `.after_spinup` files. Set the cap_restart.after_spinup to where you left off the spinup run, set the CAP.rc.after_spinup to the desire length. **Note this must be a multiple of 6 hours for replay.** Modify the `INPUTZ` section of `I.after_spinup` file to match the start time and segment length you set in the GEOS files. The `AGCM.rc.after_spinup` has these lines that tell it to do a replay to MERRA2:
+```
+REPLAY_ANA_EXPID:   MERRA-2
+REPLAY_ANA_LOCATION: /discover/nobackup/projects/gmao/merra2/data
+REPLAY_MODE: Regular
+REPLAY_FILE: /discover/nobackup/projects/gmao/merra2/data/ana/MERRA2_all/Y%y4/M%m2/MERRA2.ana.eta.%y4%m2%d2_%h2z.nc4
+```
+If you comment out those 4 lines, it turns off replay. Finally as a sanity check, you can leave replay on, but tell it not to actually apply the increment, so it will do the extra forward time loop for replay but you change all the following to "NO" it will not apply the increments and it should match a non-replay run, all other things being equal. If it does not, either there the two runs were in fact not equal or there's a bug.
+```
+   REPLAY_P:  YES    #  (Default: YES)
+   REPLAY_U:  YES    #  (Default: YES)
+   REPLAY_V:  YES    #  (Default: YES)
+   REPLAY_T:  YES    #  (Default: YES)
+   REPLAY_QV: YES    #  (Default: YES)
+   REPLAY_O3: YES    #  (Default: YES)
+   REPLAY_TS: YES    #  (Default:  NO)
+```
