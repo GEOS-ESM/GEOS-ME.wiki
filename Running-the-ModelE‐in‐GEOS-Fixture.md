@@ -16,3 +16,21 @@ setenv GEOSUTIL         /gpfsm/dswdev/bmauer/models/modele_clara_mods/GEOS-ME/in
 ```
 ## Modifying input files
 GEOS uses 3 files that you need to modify. These are the `cap_restart` which tell it what time to start, the `CAP.rc` that controls how long the model runs, and `AGCM.rc` which controls other parameters such as the model layout and replay. We will have to make sure these are matching the parameter related to time defined in modelE's `I` file.
+
+For the "coldstart" we will modify the files that the run script will copy in particular notice there are several files that have ".coldstart" at the end. We will modify these and gcm_run.j will copy them to files without the "coldstart" at the end. From my understanding of modelE given the rundeck for coldstart without a `fort.1.nc` or `fort.2.nc` file we need to start at 0z on the first of the year. For first thing change the `cap_restart.coldstart` to the year you want to start at, it should be obvious from looking at the file how to do that. Next modify this line in the `CAP.rc.coldstart`
+```
+JOB_SGMT:     00000001 210000
+```
+in the example above is 1 day, 21 hours but this can be however long you want, just make sure you end at 3, 9, 15, or 21z as you must start at one of those times for the replay that will come next.
+Finally modify the `I.coldstart` to be consistent with those 2 files so modify these lines
+```
+ &INPUTZ
+ YEARI=2000,MONTHI=1,DATEI=1,HOURI=0,IYEAR1=2000,
+ YEARE=2000,MONTHE=1,DATEE=1,HOURE=21,
+ /
+
+ &INPUTZ_cold
+ ISTART=8,IRANDI=0, YEARE=2000,MONTHE=1,DATEE=1,HOURE=21,
+ /
+```
+to be consistent with whatever start time and length you set in the GEOS files.
