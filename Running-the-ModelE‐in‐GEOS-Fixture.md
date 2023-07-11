@@ -82,3 +82,4 @@ If you comment out those 4 lines, it turns off replay. Finally as a sanity check
    REPLAY_O3: YES    #  (Default: YES)
    REPLAY_TS: YES    #  (Default:  NO)
 ```
+Finally just submit or run `gcm_run.j`, note that this will erase any existing scratch directory, so be sure you grab what you want from the previous run if any.
