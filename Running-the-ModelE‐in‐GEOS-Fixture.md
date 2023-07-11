@@ -65,7 +65,7 @@ set       NY  = `grep '^\s*NY:'             $HOMDIR/AGCM.rc | cut -d: -f2`
 ```
 comment out all the lines under "Block for coldstart" and uncomment all the lines under "Block for replay".
 
-Now we are going to do the same thing and modify the `.after_spinup` files. Set the cap_restart.after_spinup to where you left off the spinup run, set the CAP.rc.after_spinup to the desire length. **Note this must be a multiple of 6 hours for replay.** Modify the `INPUTZ` section of `I.after_spinup` file to match the start time and segment length you set in the GEOS files. The `AGCM.rc.after_spinup` has these lines that tell it to do a replay to MERRA2:
+Now we are going to do the same thing and modify the `.after_spinup` files at will be copied the plain .rc files in scratch. Set the cap_restart.after_spinup to where you left off the spinup run, set the CAP.rc.after_spinup to the desire length. **Note this must be a multiple of 6 hours for replay.** Modify the `INPUTZ` section of `I.after_spinup` file to match the start time and segment length you set in the GEOS files. The `AGCM.rc.after_spinup` has these lines that tell it to do a replay to MERRA2:
 ```
 REPLAY_ANA_EXPID:   MERRA-2
 REPLAY_ANA_LOCATION: /discover/nobackup/projects/gmao/merra2/data
