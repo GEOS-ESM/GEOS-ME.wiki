@@ -72,7 +72,7 @@ REPLAY_ANA_LOCATION: /discover/nobackup/projects/gmao/merra2/data
 REPLAY_MODE: Regular
 REPLAY_FILE: /discover/nobackup/projects/gmao/merra2/data/ana/MERRA2_all/Y%y4/M%m2/MERRA2.ana.eta.%y4%m2%d2_%h2z.nc4
 ```
-If you comment out those 4 lines, it turns off replay. Finally as a sanity check, you can leave replay on, but tell it not to actually apply the increment, so it will do the extra forward time loop for replay but you change all the following to "NO" it will not apply the increments and it should match a non-replay run, all other things being equal. If it does not, either there the two runs were in fact not equal or there's a bug.
+If you comment out those 4 lines, it turns off replay. Finally as a sanity check, you can leave replay on, but tell it not to actually apply the increment, so it will do the extra forward time loop for the predictor but you change all the following to "NO" it will not apply the increments and it should match a non-replay run, all other things being equal. If it does not, either there the two runs were in fact not equal or there's a bug and the model state is not being restored properly after the extra predictor run
 ```
    REPLAY_P:  YES    #  (Default: YES)
    REPLAY_U:  YES    #  (Default: YES)
