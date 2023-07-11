@@ -37,3 +37,12 @@ make -jN install
 where N is the number of parallel processes. Unless you are on an interactive node you cannot use more than 2, so I would advise getting an interactive or this step, where you could use 8 to 12. At this point, you are done, if all went well you should see a directory named "install" in the GEOS-ME directory.
 
 # Customizing modelE's Configuration
+As part of this fixture when you run mepo it will clone ModelE. However since ModelE's configuration is baked in at compile time you must be cognizant of this. During the build process cmake builds ModelE as an external project and runs ModelE's normal build sequence which includes making a rundeck. To make a rundeck a template file is required and defaults to "geos_setup" which is one of the available templates in the modelE branch that will be cloned. If you need to modify the rundeck, you should modify this file before building. Note this geos_setup template includes the instructions to build the extra files needed for the MAPL/ModelE coupling. By default the name of the experiment it creates is "geos_run".
+
+Finally you will go to the CMakeList.txt file in `src/Components/@GEOSgcm_GridComp` and change the MODELERC to your for your user name.
+Alternatively all 3 of these can be modified by setting 
+```
+ModelE_Template
+ModelE_Run
+MODELERC
+```
