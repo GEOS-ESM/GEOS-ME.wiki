@@ -5,7 +5,7 @@ Now I will detail how to run the ModelE-in-GEOS executable where the GEOS/MAPL f
 # Running the Spinup with no Replay
 First I will detail how to run the spinup. We will have to modify both modelE input file "I" and the various input files for GEOS as well. 
 ## Copying boundary condition linking files 
-The first step is copy over the scripts that modelE made to link in the boundary conditions it needs. In the example directory I have included the "stock" ones from the default rundeck that are `geos_runln` and `geos_runuln`. If you changed the name of the rundeck you will need to copy those files here. But please keep the names, i.e. if you named your experiment cute_kittens, then copy `cute_kittens_runln` from your `.modelRc` directory to `geos_runln` in the directory.
+The first step is copy over the scripts that modelE made to link in the boundary conditions it needs. In the example directory I have included the "stock" ones from the default rundeck that are `geos_runln` and `geos_runuln`. If you changed the name of the rundeck you will need to copy those files here. But please keep the names, i.e. if you named your rundeck cute_kittens, then copy `cute_kittens_runln` from your `.modelRc` directory to `geos_runln` in the directory.
 ## Modifying the gcm_run.j script
 Next we need to modify the gcm_run.j script to point to your build. Currently you will see these 4 lines, you need to change them to point to your installation directory (i.e. the `install` directory that was created during the build), wherever you put that.
 ```
