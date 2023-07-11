@@ -63,7 +63,7 @@ set       NY  = `grep '^\s*NY:'             $HOMDIR/AGCM.rc | cut -d: -f2`
 #set       NY  = `grep '^\s*NY:'             $HOMDIR/AGCM.rc | cut -d: -f2`
  #$RUN_CMD $MODEL_NPES $GEOSBIN/GEOSgcm.x --logging_config 'logging.yaml'
 ```
-comment out all the lines under "Block for coldstart" and uncomment all the lines under "Block for replay".
+comment out all the lines under `Block for coldstart` and uncomment all the lines under `Block for replay`.
 
 Now we are going to do the same thing and modify the `.after_spinup` files at will be copied the plain .rc files in scratch. Set the cap_restart.after_spinup to where you left off the spinup run, set the CAP.rc.after_spinup to the desire length. **Note this must be a multiple of 6 hours for replay.** Modify the `INPUTZ` section of `I.after_spinup` file to match the start time and segment length you set in the GEOS files. This `I.after_spinup` is set to the mode where it uses `fort.2.nc` to restart modelE. The `AGCM.rc.after_spinup` has these lines that tell it to do a replay to MERRA2:
 ```
@@ -83,3 +83,4 @@ If you comment out those 4 lines, it turns off replay. Finally as a sanity check
    REPLAY_TS: YES    #  (Default:  NO)
 ```
 Finally just submit or run `gcm_run.j`, note that this will erase any existing scratch directory, so be sure you grab what you want from the previous run if any.
+Note that you could do the spinup and replay all in one execution of the gcm_run.j if you uncommented both blocks but I broke it up for clarity in the instructions.
