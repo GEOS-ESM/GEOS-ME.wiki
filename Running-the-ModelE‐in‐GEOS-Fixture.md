@@ -14,3 +14,5 @@ setenv GEOSBIN          /gpfsm/dswdev/bmauer/models/modele_clara_mods/GEOS-ME/in
 setenv GEOSETC          /gpfsm/dswdev/bmauer/models/modele_clara_mods/GEOS-ME/install-release/etc
 setenv GEOSUTIL         /gpfsm/dswdev/bmauer/models/modele_clara_mods/GEOS-ME/install-release
 ```
+## Modifying input files
+GEOS uses 3 files that you need to modify. These are the `cap_restart` which tell it what time to start, the `CAP.rc` that controls how long the model runs, and `AGCM.rc` which controls other parameters such as the model layout and replay. We will have to make sure these are matching the parameter related to time defined in modelE's `I` file.
