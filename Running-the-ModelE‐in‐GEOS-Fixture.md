@@ -34,3 +34,6 @@ Finally modify the `I.coldstart` to be consistent with those 2 files so modify t
  /
 ```
 to be consistent with whatever start time and length you set in the GEOS files.
+
+## Running the modelE
+In theory all you need to do now is execute gcm_run.j either via a batch job or an interactive node. Right now the model is set to run on 6 processors. You can change this by modifying the `NY:` parameter in the `AGCM.rc` to match the number of mpi processes you want to use.
