@@ -13,7 +13,7 @@ First navigate to the source of the fixture you just cloned and run mepo:
 cd GEOS-ME
 memo clone
 ```
-This will all the constituent repositories of the fixture, including modelE. This may take a few minutes. Once that is done you will need to load the modules needed to build. To load these, from the GEOS-ME directory on tcshr:
+This will clone all the constituent repositories of the fixture, including modelE. This may take a few minutes. Once that is done you will need to load the modules needed to build. To load these, from the GEOS-ME directory on tcshr:
 ```
 source @env/g5_modules
 ```
