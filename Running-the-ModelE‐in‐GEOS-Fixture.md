@@ -85,4 +85,4 @@ If you comment out those 4 lines, it turns off replay. Finally as a sanity check
 Finally just submit or run `gcm_run.j`, note that this will erase any existing scratch directory, so be sure you grab what you want from the previous run if any.
 
 # Final Notes
-Note that you could do the spinup and replay all in one execution of the gcm_run.j if you uncommented both blocks and modify a few lines of the script but I broke it up for clarity in the instructions.
+Note that you could do the spinup and replay all in one execution of the gcm_run.j if you uncommented both blocks and modify a few lines of the script (just don't bother copying the fort.2.nc to scratch from the experiment directory) but I broke it up for clarity in the instructions.
