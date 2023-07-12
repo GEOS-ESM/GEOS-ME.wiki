@@ -35,8 +35,8 @@ Finally modify the `I.coldstart` to be consistent with those 2 files so modify t
 ```
 to be consistent with whatever start time and length you set in the GEOS files.
 
-## Running the modelE
-In theory all you need to do now is execute gcm_run.j either via a batch job or an interactive node. Right now the model is set to run on 6 processors. You can change this by modifying the `NY:` parameter in the `AGCM.rc` to match the number of mpi processes you want to use.
+## Execute gcm_run.j
+In theory all you need to do now is execute gcm_run.j either via a batch job or an interactive node. Right now the model is set to run on 12 processors. You can change this by modifying the `NY:` parameter in the `AGCM.rc` to match the number of mpi processes you want to use.
 
 # Running Replay After the Spinup
 If all that went successfully you should have a scratch directory where the previous segment ran. You need the fort.2.nc file from scratch to the experiment directory which was modelE's checkpoint from the coldstart run as you will need to for the next part.
