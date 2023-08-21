@@ -11,7 +11,7 @@ The first step is to clone this fixture i.e. go to repo [the fixture](https://gi
 First navigate to the fixture you just cloned (by default it will be cloned into directory name GEOS-ME) and run mepo:
 ```
 cd GEOS-ME
-memo clone
+mepo clone
 ```
 This will clone all the constituent repositories of the fixture, including modelE. This may take a few minutes. Once that is done you will need to load the modules needed to build. To load these, from the GEOS-ME directory if you are tcsh user run:
 ```
