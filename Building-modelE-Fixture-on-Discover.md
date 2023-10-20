@@ -22,6 +22,8 @@ or if you are bash user
 source @env/g5_modules.sh
 ```
 **Before going on, jump to the next section about customizing modelE. Once you understood that and name any changes, set any environment variables needed, you can proceed.**
+
+**Also make sure you .modelErc files does NOT have this: `BUILD_OUT_OF_SOURCE=YES`**. If it does comment out or set to NO.
 Now in the GEOS-ME directory, create a build directory and navigate there:
 ```
 mkdir build
